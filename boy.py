@@ -36,8 +36,6 @@ class Idle:
         self.boy.frame = (self.boy.frame + FRAMES_PER_ACTION * ACTION_PER_TIME * game_framework.frame_time) % 8
         # Removed timeout trigger for sleep.
     def draw(self):
-        # sx = common.court.cw // 2
-        # sy = common.court.ch // 2
         sx = self.boy.x - common.court.window_left
         sy = self.boy.y - common.court.window_bottom
         if self.boy.face_dir == 1:  # right
@@ -58,8 +56,6 @@ class Run:
         self.boy.x += self.boy.xdir * RUN_SPEED_PPS * game_framework.frame_time
         self.boy.y += self.boy.ydir * RUN_SPEED_PPS * game_framework.frame_time
     def draw(self):
-        # sx = common.court.cw // 2
-        # sy = common.court.ch // 2
         sx = self.boy.x - common.court.window_left
         sy = self.boy.y - common.court.window_bottom
         if self.boy.xdir == 0: # 위 아래로 움직이는 경우
@@ -74,7 +70,6 @@ class Run:
 
 class Boy:
     def __init__(self):
-        self.font = load_font('ENCR10B.TTF', 16)
         self.x, self.y = common.court.w / 2, common.court.h / 2 # 소년의 초기 위치를 맵 전체의 가운데로 설정
         self.frame = 0
         self.face_dir = 1
@@ -117,6 +112,8 @@ class Boy:
         self.state_machine.draw()
     # fill here
     def get_bb(self):
-        return self.x - 20, self.y - 50, self.x + 20, self.y + 50
+        sx = self.x - common.court.window_left
+        sy = self.y - common.court.window_bottom
+        return sx - 20, sy - 50, sx + 20, sy + 50
     def handle_collision(self, group, other):
         pass
